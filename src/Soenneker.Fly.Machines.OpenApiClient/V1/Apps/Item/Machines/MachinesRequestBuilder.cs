@@ -187,7 +187,7 @@ namespace Soenneker.Fly.Machines.OpenApiClient.V1.Apps.Item.Machines
             [QueryParameter("region")]
             public string Region { get; set; }
 #endif
-            /// <summary>comma separated list of states to filter (created, started, stopped, suspended)</summary>
+            /// <summary>Comma separated list of states to filter, such as started,stopped,suspended,archived. Any Machine state is accepted.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("state")]

@@ -36,6 +36,8 @@ namespace Soenneker.Fly.Machines.OpenApiClient.Models
             else if (parseNode.GetChildNode("machine_feature") is { } nullNodeMachineFeature && nullNodeMachineFeature.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MachineFeature = null;
             if (parseNode.GetChildNode("mutation") is null) { _explicitNullValueMutation = default!; _explicitNullProperties?.Remove("mutation"); }
             else if (parseNode.GetChildNode("mutation") is { } nullNodeMutation && nullNodeMutation.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Mutation = null;
+            if (parseNode.GetChildNode("network_name") is null) { _explicitNullValueNetworkName = default!; _explicitNullProperties?.Remove("network_name"); }
+            else if (parseNode.GetChildNode("network_name") is { } nullNodeNetworkName && nullNodeNetworkName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NetworkName = null;
             if (parseNode.GetChildNode("orgid") is null) { _explicitNullValueOrgid = default!; _explicitNullProperties?.Remove("orgid"); }
             else if (parseNode.GetChildNode("orgid") is { } nullNodeOrgid && nullNodeOrgid.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Orgid = null;
             if (parseNode.GetChildNode("sourceApp") is null) { _explicitNullValueSourceApp = default!; _explicitNullProperties?.Remove("sourceApp"); }
@@ -128,6 +130,16 @@ namespace Soenneker.Fly.Machines.OpenApiClient.Models
         public string Mutation { get => _explicitNullValueMutation; set { _explicitNullValueMutation = value; AdditionalData?.Remove("mutation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mutation"); else _explicitNullProperties?.Remove("mutation"); } }
         private string _explicitNullValueMutation = default!;
 #endif
+        /// <summary>The network_name property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? NetworkName { get => _explicitNullValueNetworkName; set { _explicitNullValueNetworkName = value; AdditionalData?.Remove("network_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("network_name"); else _explicitNullProperties?.Remove("network_name"); } }
+        private string? _explicitNullValueNetworkName = default!;
+#nullable restore
+#else
+        public string NetworkName { get => _explicitNullValueNetworkName; set { _explicitNullValueNetworkName = value; AdditionalData?.Remove("network_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("network_name"); else _explicitNullProperties?.Remove("network_name"); } }
+        private string _explicitNullValueNetworkName = default!;
+#endif
         /// <summary>The orgid property</summary>
         public int? Orgid { get => _explicitNullValueOrgid; set { _explicitNullValueOrgid = value; AdditionalData?.Remove("orgid"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("orgid"); else _explicitNullProperties?.Remove("orgid"); } }
         private int? _explicitNullValueOrgid = default!;
@@ -204,7 +216,7 @@ namespace Soenneker.Fly.Machines.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(15)
+            return new Dictionary<string, Action<IParseNode>>(16)
             {
                 { "action", n => { Action = n.GetIntValue(); } },
                 { "app_feature", n => { AppFeature = n.GetStringValue(); } },
@@ -215,6 +227,7 @@ namespace Soenneker.Fly.Machines.OpenApiClient.Models
                 { "machine", n => { Machine = n.GetStringValue(); } },
                 { "machine_feature", n => { MachineFeature = n.GetStringValue(); } },
                 { "mutation", n => { Mutation = n.GetStringValue(); } },
+                { "network_name", n => { NetworkName = n.GetStringValue(); } },
                 { "orgid", n => { Orgid = n.GetIntValue(); } },
                 { "sourceApp", n => { SourceApp = n.GetStringValue(); } },
                 { "sourceMachine", n => { SourceMachine = n.GetStringValue(); } },
@@ -239,6 +252,7 @@ namespace Soenneker.Fly.Machines.OpenApiClient.Models
             writer.WriteStringValue("machine", Machine);
             writer.WriteStringValue("machine_feature", MachineFeature);
             writer.WriteStringValue("mutation", Mutation);
+            writer.WriteStringValue("network_name", NetworkName);
             writer.WriteIntValue("orgid", Orgid);
             writer.WriteStringValue("sourceApp", SourceApp);
             writer.WriteStringValue("sourceMachine", SourceMachine);

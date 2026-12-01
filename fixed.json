@@ -832,7 +832,7 @@
           {
             "name": "state",
             "in": "query",
-            "description": "comma separated list of states to filter (created, started, stopped, suspended)",
+            "description": "Comma separated list of states to filter, such as started,stopped,suspended,archived. Any Machine state is accepted.",
             "schema": {
               "type": "string"
             }
@@ -3992,7 +3992,7 @@
           {
             "name": "state",
             "in": "query",
-            "description": "Comma separated list of states to filter (created, started, stopped, suspended)",
+            "description": "Comma separated list of states to filter, such as started,stopped,suspended,archived. Any Machine state is accepted.",
             "schema": {
               "type": "string"
             }
@@ -11461,6 +11461,9 @@
           "mutation": {
             "type": "string"
           },
+          "network_name": {
+            "type": "string"
+          },
           "orgid": {
             "type": "integer"
           },
@@ -14937,6 +14940,9 @@
           "type": "string"
         },
         "mutation": {
+          "type": "string"
+        },
+        "network_name": {
           "type": "string"
         },
         "orgid": {
