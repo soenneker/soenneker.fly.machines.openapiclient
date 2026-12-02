@@ -29,6 +29,8 @@ namespace Soenneker.Fly.Machines.OpenApiClient.Models
             else if (parseNode.GetChildNode("fstype") is { } nullNodeFstype && nullNodeFstype.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Fstype = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
+            if (parseNode.GetChildNode("prefer_host_features") is null) { _explicitNullValuePreferHostFeatures = default!; _explicitNullProperties?.Remove("prefer_host_features"); }
+            else if (parseNode.GetChildNode("prefer_host_features") is { } nullNodePreferHostFeatures && nullNodePreferHostFeatures.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PreferHostFeatures = null;
             if (parseNode.GetChildNode("region") is null) { _explicitNullValueRegion = default!; _explicitNullProperties?.Remove("region"); }
             else if (parseNode.GetChildNode("region") is { } nullNodeRegion && nullNodeRegion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Region = null;
             if (parseNode.GetChildNode("require_unique_zone") is null) { _explicitNullValueRequireUniqueZone = default!; _explicitNullProperties?.Remove("require_unique_zone"); }
@@ -85,6 +87,16 @@ namespace Soenneker.Fly.Machines.OpenApiClient.Models
 #else
         public string Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
         private string _explicitNullValueName = default!;
+#endif
+        /// <summary>Prefer eligible hosts reporting all these features for this create only.If any feature is not enabled for the organization, the preference is ignored.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? PreferHostFeatures { get => _explicitNullValuePreferHostFeatures; set { _explicitNullValuePreferHostFeatures = value; AdditionalData?.Remove("prefer_host_features"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("prefer_host_features"); else _explicitNullProperties?.Remove("prefer_host_features"); } }
+        private List<string>? _explicitNullValuePreferHostFeatures = default!;
+#nullable restore
+#else
+        public List<string> PreferHostFeatures { get => _explicitNullValuePreferHostFeatures; set { _explicitNullValuePreferHostFeatures = value; AdditionalData?.Remove("prefer_host_features"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("prefer_host_features"); else _explicitNullProperties?.Remove("prefer_host_features"); } }
+        private List<string> _explicitNullValuePreferHostFeatures = default!;
 #endif
         /// <summary>Region to create the volume in. Accepts the same values as the `region` of CreateMachine. When forking, defaults to the source volume&apos;s region; otherwise defaults to theregion of the API server handling the request.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -151,7 +163,7 @@ namespace Soenneker.Fly.Machines.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(13)
+            return new Dictionary<string, Action<IParseNode>>(14)
             {
                 { "auto_backup_enabled", n => { AutoBackupEnabled = n.GetBoolValue(); } },
                 { "compute", n => { Compute = n.GetObjectValue<global::Soenneker.Fly.Machines.OpenApiClient.Models.CreateVolumeRequestCompute>(global::Soenneker.Fly.Machines.OpenApiClient.Models.CreateVolumeRequestCompute.CreateFromDiscriminatorValue); } },
@@ -159,6 +171,7 @@ namespace Soenneker.Fly.Machines.OpenApiClient.Models
                 { "encrypted", n => { Encrypted = n.GetBoolValue(); } },
                 { "fstype", n => { var parsed = n.GetEnumValue<global::Soenneker.Fly.Machines.OpenApiClient.Models.CreateVolumeRequestFstype>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueFstype = default; _explicitNullProperties?.Remove("fstype"); AdditionalData["fstype"] = unknown; } else { Fstype = parsed; AdditionalData.Remove("fstype"); } } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "prefer_host_features", n => { PreferHostFeatures = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "region", n => { Region = n.GetStringValue(); } },
                 { "require_unique_zone", n => { RequireUniqueZone = n.GetBoolValue(); } },
                 { "size_gb", n => { SizeGb = n.GetIntValue(); } },
@@ -181,6 +194,7 @@ namespace Soenneker.Fly.Machines.OpenApiClient.Models
             writer.WriteBoolValue("encrypted", Encrypted);
             writer.WriteEnumValue<global::Soenneker.Fly.Machines.OpenApiClient.Models.CreateVolumeRequestFstype>("fstype", Fstype);
             writer.WriteStringValue("name", Name);
+            writer.WriteCollectionOfPrimitiveValues<string>("prefer_host_features", PreferHostFeatures);
             writer.WriteStringValue("region", Region);
             writer.WriteBoolValue("require_unique_zone", RequireUniqueZone);
             writer.WriteIntValue("size_gb", SizeGb);
