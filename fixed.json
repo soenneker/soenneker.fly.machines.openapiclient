@@ -7253,6 +7253,13 @@
             "type": "string",
             "description": "Name of the volume: at most 30 lowercase letters, digits, and underscores. Required."
           },
+          "prefer_host_features": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Prefer eligible hosts reporting all these features for this create only.\nIf any feature is not enabled for the organization, the preference is ignored."
+          },
           "region": {
             "type": "string",
             "description": "Region to create the volume in. Accepts the same values as the \u0060region\u0060 of Create\nMachine. When forking, defaults to the source volume\u0027s region; otherwise defaults to the\nregion of the API server handling the request."
@@ -7921,6 +7928,10 @@
           "name": {
             "type": "string",
             "description": "Name of the volume. Several volumes of an app can share a name."
+          },
+          "preferred_host_features_matched": {
+            "type": "boolean",
+            "description": "Set on create when an authorized host preference was evaluated."
           },
           "region": {
             "type": "string",
@@ -8748,6 +8759,10 @@
           "name": {
             "type": "string",
             "description": "Name of the volume. Several volumes of an app can share a name."
+          },
+          "preferred_host_features_matched": {
+            "type": "boolean",
+            "description": "Set on create when an authorized host preference was evaluated."
           },
           "region": {
             "type": "string",
@@ -10709,6 +10724,10 @@
           "name": {
             "type": "string",
             "description": "Name of the volume. Several volumes of an app can share a name."
+          },
+          "preferred_host_features_matched": {
+            "type": "boolean",
+            "description": "Set on create when an authorized host preference was evaluated."
           },
           "region": {
             "type": "string",

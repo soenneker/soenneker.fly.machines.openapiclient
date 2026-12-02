@@ -51,6 +51,8 @@ namespace Soenneker.Fly.Machines.OpenApiClient.Models
             else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
+            if (parseNode.GetChildNode("preferred_host_features_matched") is null) { _explicitNullValuePreferredHostFeaturesMatched = default!; _explicitNullProperties?.Remove("preferred_host_features_matched"); }
+            else if (parseNode.GetChildNode("preferred_host_features_matched") is { } nullNodePreferredHostFeaturesMatched && nullNodePreferredHostFeaturesMatched.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PreferredHostFeaturesMatched = null;
             if (parseNode.GetChildNode("region") is null) { _explicitNullValueRegion = default!; _explicitNullProperties?.Remove("region"); }
             else if (parseNode.GetChildNode("region") is { } nullNodeRegion && nullNodeRegion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Region = null;
             if (parseNode.GetChildNode("required_host_features") is null) { _explicitNullValueRequiredHostFeatures = default!; _explicitNullProperties?.Remove("required_host_features"); }
@@ -178,6 +180,9 @@ namespace Soenneker.Fly.Machines.OpenApiClient.Models
         public string Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
         private string _explicitNullValueName = default!;
 #endif
+        /// <summary>Set on create when an authorized host preference was evaluated.</summary>
+        public bool? PreferredHostFeaturesMatched { get => _explicitNullValuePreferredHostFeaturesMatched; set { _explicitNullValuePreferredHostFeaturesMatched = value; AdditionalData?.Remove("preferred_host_features_matched"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("preferred_host_features_matched"); else _explicitNullProperties?.Remove("preferred_host_features_matched"); } }
+        private bool? _explicitNullValuePreferredHostFeaturesMatched = default!;
         /// <summary>Code of the region the volume is in.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -260,7 +265,7 @@ namespace Soenneker.Fly.Machines.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(25)
+            return new Dictionary<string, Action<IParseNode>>(26)
             {
                 { "app_name", n => { AppName = n.GetStringValue(); } },
                 { "attached_alloc_id", n => { AttachedAllocId = n.GetStringValue(); } },
@@ -279,6 +284,7 @@ namespace Soenneker.Fly.Machines.OpenApiClient.Models
                 { "host_status", n => { var parsed = n.GetEnumValue<global::Soenneker.Fly.Machines.OpenApiClient.Models.OrgVolumeHostStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueHostStatus = default; _explicitNullProperties?.Remove("host_status"); AdditionalData["host_status"] = unknown; } else { HostStatus = parsed; AdditionalData.Remove("host_status"); } } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "preferred_host_features_matched", n => { PreferredHostFeaturesMatched = n.GetBoolValue(); } },
                 { "region", n => { Region = n.GetStringValue(); } },
                 { "required_host_features", n => { RequiredHostFeatures = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "size_gb", n => { SizeGb = n.GetIntValue(); } },
@@ -313,6 +319,7 @@ namespace Soenneker.Fly.Machines.OpenApiClient.Models
             writer.WriteEnumValue<global::Soenneker.Fly.Machines.OpenApiClient.Models.OrgVolumeHostStatus>("host_status", HostStatus);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("name", Name);
+            writer.WriteBoolValue("preferred_host_features_matched", PreferredHostFeaturesMatched);
             writer.WriteStringValue("region", Region);
             writer.WriteCollectionOfPrimitiveValues<string>("required_host_features", RequiredHostFeatures);
             writer.WriteIntValue("size_gb", SizeGb);
