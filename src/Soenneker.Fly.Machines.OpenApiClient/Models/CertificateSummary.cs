@@ -37,6 +37,8 @@ namespace Soenneker.Fly.Machines.OpenApiClient.Models
             else if (parseNode.GetChildNode("has_fly_certificate") is { } nullNodeHasFlyCertificate && nullNodeHasFlyCertificate.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) HasFlyCertificate = null;
             if (parseNode.GetChildNode("hostname") is null) { _explicitNullValueHostname = default!; _explicitNullProperties?.Remove("hostname"); }
             else if (parseNode.GetChildNode("hostname") is { } nullNodeHostname && nullNodeHostname.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Hostname = null;
+            if (parseNode.GetChildNode("key_types") is null) { _explicitNullValueKeyTypes = default!; _explicitNullProperties?.Remove("key_types"); }
+            else if (parseNode.GetChildNode("key_types") is { } nullNodeKeyTypes && nullNodeKeyTypes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) KeyTypes = null;
             if (parseNode.GetChildNode("ownership_txt_configured") is null) { _explicitNullValueOwnershipTxtConfigured = default!; _explicitNullProperties?.Remove("ownership_txt_configured"); }
             else if (parseNode.GetChildNode("ownership_txt_configured") is { } nullNodeOwnershipTxtConfigured && nullNodeOwnershipTxtConfigured.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OwnershipTxtConfigured = null;
             if (parseNode.GetChildNode("status") is null) { _explicitNullValueStatus = default!; _explicitNullProperties?.Remove("status"); }
@@ -98,6 +100,16 @@ namespace Soenneker.Fly.Machines.OpenApiClient.Models
         public string Hostname { get => _explicitNullValueHostname; set { _explicitNullValueHostname = value; AdditionalData?.Remove("hostname"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("hostname"); else _explicitNullProperties?.Remove("hostname"); } }
         private string _explicitNullValueHostname = default!;
 #endif
+        /// <summary>Key types of the hostname&apos;s Fly.io-issued certificates: those set with key_types, or`ecdsa-p256` and `rsa-2048` when none were.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? KeyTypes { get => _explicitNullValueKeyTypes; set { _explicitNullValueKeyTypes = value; AdditionalData?.Remove("key_types"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("key_types"); else _explicitNullProperties?.Remove("key_types"); } }
+        private List<string>? _explicitNullValueKeyTypes = default!;
+#nullable restore
+#else
+        public List<string> KeyTypes { get => _explicitNullValueKeyTypes; set { _explicitNullValueKeyTypes = value; AdditionalData?.Remove("key_types"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("key_types"); else _explicitNullProperties?.Remove("key_types"); } }
+        private List<string> _explicitNullValueKeyTypes = default!;
+#endif
         /// <summary>Whether the `_fly-ownership` TXT record is set up.</summary>
         public bool? OwnershipTxtConfigured { get => _explicitNullValueOwnershipTxtConfigured; set { _explicitNullValueOwnershipTxtConfigured = value; AdditionalData?.Remove("ownership_txt_configured"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ownership_txt_configured"); else _explicitNullProperties?.Remove("ownership_txt_configured"); } }
         private bool? _explicitNullValueOwnershipTxtConfigured = default!;
@@ -144,7 +156,7 @@ namespace Soenneker.Fly.Machines.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(13)
+            return new Dictionary<string, Action<IParseNode>>(14)
             {
                 { "acme_alpn_configured", n => { AcmeAlpnConfigured = n.GetBoolValue(); } },
                 { "acme_dns_configured", n => { AcmeDnsConfigured = n.GetBoolValue(); } },
@@ -156,6 +168,7 @@ namespace Soenneker.Fly.Machines.OpenApiClient.Models
                 { "has_custom_certificate", n => { HasCustomCertificate = n.GetBoolValue(); } },
                 { "has_fly_certificate", n => { HasFlyCertificate = n.GetBoolValue(); } },
                 { "hostname", n => { Hostname = n.GetStringValue(); } },
+                { "key_types", n => { KeyTypes = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "ownership_txt_configured", n => { OwnershipTxtConfigured = n.GetBoolValue(); } },
                 { "status", n => { Status = n.GetStringValue(); } },
                 { "updated_at", n => { UpdatedAt = n.GetStringValue(); } },
@@ -178,6 +191,7 @@ namespace Soenneker.Fly.Machines.OpenApiClient.Models
             writer.WriteBoolValue("has_custom_certificate", HasCustomCertificate);
             writer.WriteBoolValue("has_fly_certificate", HasFlyCertificate);
             writer.WriteStringValue("hostname", Hostname);
+            writer.WriteCollectionOfPrimitiveValues<string>("key_types", KeyTypes);
             writer.WriteBoolValue("ownership_txt_configured", OwnershipTxtConfigured);
             writer.WriteStringValue("status", Status);
             writer.WriteStringValue("updated_at", UpdatedAt);

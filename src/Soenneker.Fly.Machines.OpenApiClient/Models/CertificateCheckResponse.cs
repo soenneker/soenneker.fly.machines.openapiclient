@@ -31,6 +31,8 @@ namespace Soenneker.Fly.Machines.OpenApiClient.Models
             else if (parseNode.GetChildNode("dns_requirements") is { } nullNodeDnsRequirements && nullNodeDnsRequirements.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DnsRequirements = null;
             if (parseNode.GetChildNode("hostname") is null) { _explicitNullValueHostname = default!; _explicitNullProperties?.Remove("hostname"); }
             else if (parseNode.GetChildNode("hostname") is { } nullNodeHostname && nullNodeHostname.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Hostname = null;
+            if (parseNode.GetChildNode("key_types") is null) { _explicitNullValueKeyTypes = default!; _explicitNullProperties?.Remove("key_types"); }
+            else if (parseNode.GetChildNode("key_types") is { } nullNodeKeyTypes && nullNodeKeyTypes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) KeyTypes = null;
             if (parseNode.GetChildNode("rate_limited_until") is null) { _explicitNullValueRateLimitedUntil = default!; _explicitNullProperties?.Remove("rate_limited_until"); }
             else if (parseNode.GetChildNode("rate_limited_until") is { } nullNodeRateLimitedUntil && nullNodeRateLimitedUntil.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RateLimitedUntil = null;
             if (parseNode.GetChildNode("status") is null) { _explicitNullValueStatus = default!; _explicitNullProperties?.Remove("status"); }
@@ -99,6 +101,16 @@ namespace Soenneker.Fly.Machines.OpenApiClient.Models
         public string Hostname { get => _explicitNullValueHostname; set { _explicitNullValueHostname = value; AdditionalData?.Remove("hostname"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("hostname"); else _explicitNullProperties?.Remove("hostname"); } }
         private string _explicitNullValueHostname = default!;
 #endif
+        /// <summary>Key types of the hostname&apos;s Fly.io-issued certificates: those set with key_types, or`ecdsa-p256` and `rsa-2048` when none were.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? KeyTypes { get => _explicitNullValueKeyTypes; set { _explicitNullValueKeyTypes = value; AdditionalData?.Remove("key_types"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("key_types"); else _explicitNullProperties?.Remove("key_types"); } }
+        private List<string>? _explicitNullValueKeyTypes = default!;
+#nullable restore
+#else
+        public List<string> KeyTypes { get => _explicitNullValueKeyTypes; set { _explicitNullValueKeyTypes = value; AdditionalData?.Remove("key_types"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("key_types"); else _explicitNullProperties?.Remove("key_types"); } }
+        private List<string> _explicitNullValueKeyTypes = default!;
+#endif
         /// <summary>If Let&apos;s Encrypt is rate-limiting certificate requests for the hostname, when that ends.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -162,7 +174,7 @@ namespace Soenneker.Fly.Machines.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(11)
+            return new Dictionary<string, Action<IParseNode>>(12)
             {
                 { "acme_requested", n => { AcmeRequested = n.GetBoolValue(); } },
                 { "certificates", n => { Certificates = n.GetCollectionOfObjectValues<global::Soenneker.Fly.Machines.OpenApiClient.Models.CertificateEntry>(global::Soenneker.Fly.Machines.OpenApiClient.Models.CertificateEntry.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -171,6 +183,7 @@ namespace Soenneker.Fly.Machines.OpenApiClient.Models
                 { "dns_records", n => { DnsRecords = n.GetObjectValue<global::Soenneker.Fly.Machines.OpenApiClient.Models.DnsRecords>(global::Soenneker.Fly.Machines.OpenApiClient.Models.DnsRecords.CreateFromDiscriminatorValue); } },
                 { "dns_requirements", n => { DnsRequirements = n.GetObjectValue<global::Soenneker.Fly.Machines.OpenApiClient.Models.CertificateCheckResponseDnsRequirements>(global::Soenneker.Fly.Machines.OpenApiClient.Models.CertificateCheckResponseDnsRequirements.CreateFromDiscriminatorValue); } },
                 { "hostname", n => { Hostname = n.GetStringValue(); } },
+                { "key_types", n => { KeyTypes = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "rate_limited_until", n => { RateLimitedUntil = n.GetStringValue(); } },
                 { "status", n => { Status = n.GetStringValue(); } },
                 { "validation", n => { Validation = n.GetObjectValue<global::Soenneker.Fly.Machines.OpenApiClient.Models.CertificateCheckResponseValidation>(global::Soenneker.Fly.Machines.OpenApiClient.Models.CertificateCheckResponseValidation.CreateFromDiscriminatorValue); } },
@@ -191,6 +204,7 @@ namespace Soenneker.Fly.Machines.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Fly.Machines.OpenApiClient.Models.DnsRecords>("dns_records", DnsRecords);
             writer.WriteObjectValue<global::Soenneker.Fly.Machines.OpenApiClient.Models.CertificateCheckResponseDnsRequirements>("dns_requirements", DnsRequirements);
             writer.WriteStringValue("hostname", Hostname);
+            writer.WriteCollectionOfPrimitiveValues<string>("key_types", KeyTypes);
             writer.WriteStringValue("rate_limited_until", RateLimitedUntil);
             writer.WriteStringValue("status", Status);
             writer.WriteObjectValue<global::Soenneker.Fly.Machines.OpenApiClient.Models.CertificateCheckResponseValidation>("validation", Validation);

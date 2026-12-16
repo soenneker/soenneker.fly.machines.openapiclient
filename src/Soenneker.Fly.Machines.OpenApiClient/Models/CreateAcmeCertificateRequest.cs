@@ -19,6 +19,8 @@ namespace Soenneker.Fly.Machines.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("hostname") is null) { _explicitNullValueHostname = default!; _explicitNullProperties?.Remove("hostname"); }
             else if (parseNode.GetChildNode("hostname") is { } nullNodeHostname && nullNodeHostname.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Hostname = null;
+            if (parseNode.GetChildNode("key_types") is null) { _explicitNullValueKeyTypes = default!; _explicitNullProperties?.Remove("key_types"); }
+            else if (parseNode.GetChildNode("key_types") is { } nullNodeKeyTypes && nullNodeKeyTypes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) KeyTypes = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -32,6 +34,16 @@ namespace Soenneker.Fly.Machines.OpenApiClient.Models
 #else
         public string Hostname { get => _explicitNullValueHostname; set { _explicitNullValueHostname = value; AdditionalData?.Remove("hostname"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("hostname"); else _explicitNullProperties?.Remove("hostname"); } }
         private string _explicitNullValueHostname = default!;
+#endif
+        /// <summary>Key types for the Fly.io-issued certificates, at most one per certificate type (`ecdsa`,`rsa`). Only the listed types get a certificate; without an RSA certificate, clients thatdon&apos;t support ECDSA can&apos;t connect. Optional; the default is `ecdsa-p256` and `rsa-2048`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Fly.Machines.OpenApiClient.Models.CreateAcmeCertificateRequestKeyTypesItem?>? KeyTypes { get => _explicitNullValueKeyTypes; set { _explicitNullValueKeyTypes = value; AdditionalData?.Remove("key_types"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("key_types"); else _explicitNullProperties?.Remove("key_types"); } }
+        private List<global::Soenneker.Fly.Machines.OpenApiClient.Models.CreateAcmeCertificateRequestKeyTypesItem?>? _explicitNullValueKeyTypes = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Fly.Machines.OpenApiClient.Models.CreateAcmeCertificateRequestKeyTypesItem?> KeyTypes { get => _explicitNullValueKeyTypes; set { _explicitNullValueKeyTypes = value; AdditionalData?.Remove("key_types"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("key_types"); else _explicitNullProperties?.Remove("key_types"); } }
+        private List<global::Soenneker.Fly.Machines.OpenApiClient.Models.CreateAcmeCertificateRequestKeyTypesItem?> _explicitNullValueKeyTypes = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Fly.Machines.OpenApiClient.Models.CreateAcmeCertificateRequest"/> and sets the default values.
@@ -59,6 +71,7 @@ namespace Soenneker.Fly.Machines.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "hostname", n => { Hostname = n.GetStringValue(); } },
+                { "key_types", n => { KeyTypes = n.GetCollectionOfEnumValues<global::Soenneker.Fly.Machines.OpenApiClient.Models.CreateAcmeCertificateRequestKeyTypesItem>()?.AsList(); } },
             };
         }
         /// <summary>
@@ -69,6 +82,7 @@ namespace Soenneker.Fly.Machines.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("hostname", Hostname);
+            writer.WriteCollectionOfEnumValues<global::Soenneker.Fly.Machines.OpenApiClient.Models.CreateAcmeCertificateRequestKeyTypesItem>("key_types", KeyTypes);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }
