@@ -2,7 +2,7 @@
   "descriptionHash": "1D65C89CB7CC8505D3F58452632F808001E4F8A985D11B3AE3D21AFAF2052781AED0DD11DF22B6EA39BBA2531CD3075C669C54868D5C3302B8C9E255B90CD36F",
   "descriptionLocation": "../../fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "FlyMachinesOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.Fly.Machines.OpenApiClient",
