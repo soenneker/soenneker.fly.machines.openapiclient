@@ -165,7 +165,7 @@ namespace Soenneker.Fly.Machines.OpenApiClient.Models
         public global::Soenneker.Fly.Machines.OpenApiClient.Models.MachineLease Lease { get => _explicitNullValueLease; set { _explicitNullValueLease = value; AdditionalData?.Remove("lease"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lease"); else _explicitNullProperties?.Remove("lease"); } }
         private global::Soenneker.Fly.Machines.OpenApiClient.Models.MachineLease _explicitNullValueLease = default!;
 #endif
-        /// <summary>Name of the Machine. Generated when not provided at creation. Names are not requiredto be unique.</summary>
+        /// <summary>Name of the Machine, unique among non-destroyed Machines in the app (enforced on abest-effort basis). Generated when not provided at creation.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }

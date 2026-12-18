@@ -53,7 +53,7 @@ namespace Soenneker.Fly.Machines.OpenApiClient.Models
         /// <summary>The minimum version of the app&apos;s secrets the Machine must run with. Set it to the `version`returned by the endpoints that set or delete app secrets, so that the Machine is guaranteedto see those changes. This field belongs at the top level of the request body, not in`config`. If omitted, the app&apos;s current secrets version is looked up for you.</summary>
         public int? MinSecretsVersion { get => _explicitNullValueMinSecretsVersion; set { _explicitNullValueMinSecretsVersion = value; AdditionalData?.Remove("min_secrets_version"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("min_secrets_version"); else _explicitNullProperties?.Remove("min_secrets_version"); } }
         private int? _explicitNullValueMinSecretsVersion = default!;
-        /// <summary>Name for this Machine. If omitted, one is generated for you. Names are not required to beunique.</summary>
+        /// <summary>Unique name for this Machine within the app. If omitted, one is generated for you. Names ofdestroyed Machines can be reused. Uniqueness is enforced on a best-effort basis.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
