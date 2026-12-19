@@ -94,6 +94,7 @@ namespace Soenneker.Fly.Machines.OpenApiClient.V1.Apps.Item.Machines.Item.Lease
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.Fly.Machines.OpenApiClient.Models.LeaseErrorResponse">When receiving a 403 status code</exception>
         /// <exception cref="global::Soenneker.Fly.Machines.OpenApiClient.Models.LeaseErrorResponse">When receiving a 409 status code</exception>
+        /// <exception cref="global::Soenneker.Fly.Machines.OpenApiClient.Models.LeaseErrorResponse">When receiving a 412 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.Fly.Machines.OpenApiClient.Models.LeaseResponse?> PostAsync(global::Soenneker.Fly.Machines.OpenApiClient.Models.CreateLeaseRequest body, Action<RequestConfiguration<global::Soenneker.Fly.Machines.OpenApiClient.V1.Apps.Item.Machines.Item.Lease.LeaseRequestBuilder.LeaseRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -109,6 +110,7 @@ namespace Soenneker.Fly.Machines.OpenApiClient.V1.Apps.Item.Machines.Item.Lease
             {
                 { "403", global::Soenneker.Fly.Machines.OpenApiClient.Models.LeaseErrorResponse.CreateFromDiscriminatorValue },
                 { "409", global::Soenneker.Fly.Machines.OpenApiClient.Models.LeaseErrorResponse.CreateFromDiscriminatorValue },
+                { "412", global::Soenneker.Fly.Machines.OpenApiClient.Models.LeaseErrorResponse.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
             };
