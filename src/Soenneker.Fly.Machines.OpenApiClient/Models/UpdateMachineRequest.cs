@@ -21,6 +21,8 @@ namespace Soenneker.Fly.Machines.OpenApiClient.Models
             else if (parseNode.GetChildNode("config") is { } nullNodeConfig && nullNodeConfig.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Config = null;
             if (parseNode.GetChildNode("current_version") is null) { _explicitNullValueCurrentVersion = default!; _explicitNullProperties?.Remove("current_version"); }
             else if (parseNode.GetChildNode("current_version") is { } nullNodeCurrentVersion && nullNodeCurrentVersion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CurrentVersion = null;
+            if (parseNode.GetChildNode("image_pins") is null) { _explicitNullValueImagePins = default!; _explicitNullProperties?.Remove("image_pins"); }
+            else if (parseNode.GetChildNode("image_pins") is { } nullNodeImagePins && nullNodeImagePins.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ImagePins = null;
             if (parseNode.GetChildNode("lease_ttl") is null) { _explicitNullValueLeaseTtl = default!; _explicitNullProperties?.Remove("lease_ttl"); }
             else if (parseNode.GetChildNode("lease_ttl") is { } nullNodeLeaseTtl && nullNodeLeaseTtl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LeaseTtl = null;
             if (parseNode.GetChildNode("min_secrets_version") is null) { _explicitNullValueMinSecretsVersion = default!; _explicitNullProperties?.Remove("min_secrets_version"); }
@@ -58,6 +60,16 @@ namespace Soenneker.Fly.Machines.OpenApiClient.Models
 #else
         public string CurrentVersion { get => _explicitNullValueCurrentVersion; set { _explicitNullValueCurrentVersion = value; AdditionalData?.Remove("current_version"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("current_version"); else _explicitNullProperties?.Remove("current_version"); } }
         private string _explicitNullValueCurrentVersion = default!;
+#endif
+        /// <summary>Map exact image names in config to manifest digests for this request.Without containers or volumes, an empty value for config.imageand any file aliases pins the digest returned in image_ref.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Fly.Machines.OpenApiClient.Models.UpdateMachineRequestImagePins? ImagePins { get => _explicitNullValueImagePins; set { _explicitNullValueImagePins = value; AdditionalData?.Remove("image_pins"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("image_pins"); else _explicitNullProperties?.Remove("image_pins"); } }
+        private global::Soenneker.Fly.Machines.OpenApiClient.Models.UpdateMachineRequestImagePins? _explicitNullValueImagePins = default!;
+#nullable restore
+#else
+        public global::Soenneker.Fly.Machines.OpenApiClient.Models.UpdateMachineRequestImagePins ImagePins { get => _explicitNullValueImagePins; set { _explicitNullValueImagePins = value; AdditionalData?.Remove("image_pins"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("image_pins"); else _explicitNullProperties?.Remove("image_pins"); } }
+        private global::Soenneker.Fly.Machines.OpenApiClient.Models.UpdateMachineRequestImagePins _explicitNullValueImagePins = default!;
 #endif
         /// <summary>Ignored. Use the lease endpoints to lease an existing Machine.</summary>
         public int? LeaseTtl { get => _explicitNullValueLeaseTtl; set { _explicitNullValueLeaseTtl = value; AdditionalData?.Remove("lease_ttl"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lease_ttl"); else _explicitNullProperties?.Remove("lease_ttl"); } }
@@ -117,10 +129,11 @@ namespace Soenneker.Fly.Machines.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(9)
+            return new Dictionary<string, Action<IParseNode>>(10)
             {
                 { "config", n => { Config = n.GetObjectValue<global::Soenneker.Fly.Machines.OpenApiClient.Models.UpdateMachineRequestConfig>(global::Soenneker.Fly.Machines.OpenApiClient.Models.UpdateMachineRequestConfig.CreateFromDiscriminatorValue); } },
                 { "current_version", n => { CurrentVersion = n.GetStringValue(); } },
+                { "image_pins", n => { ImagePins = n.GetObjectValue<global::Soenneker.Fly.Machines.OpenApiClient.Models.UpdateMachineRequestImagePins>(global::Soenneker.Fly.Machines.OpenApiClient.Models.UpdateMachineRequestImagePins.CreateFromDiscriminatorValue); } },
                 { "lease_ttl", n => { LeaseTtl = n.GetIntValue(); } },
                 { "min_secrets_version", n => { MinSecretsVersion = n.GetIntValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
@@ -139,6 +152,7 @@ namespace Soenneker.Fly.Machines.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.Fly.Machines.OpenApiClient.Models.UpdateMachineRequestConfig>("config", Config);
             writer.WriteStringValue("current_version", CurrentVersion);
+            writer.WriteObjectValue<global::Soenneker.Fly.Machines.OpenApiClient.Models.UpdateMachineRequestImagePins>("image_pins", ImagePins);
             writer.WriteIntValue("lease_ttl", LeaseTtl);
             writer.WriteIntValue("min_secrets_version", MinSecretsVersion);
             writer.WriteStringValue("name", Name);

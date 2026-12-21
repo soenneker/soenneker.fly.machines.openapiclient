@@ -7379,6 +7379,9 @@
           "config": {
             "$ref": "#/components/schemas/CreateMachineRequestConfig"
           },
+          "image_pins": {
+            "$ref": "#/components/schemas/CreateMachineRequestImagePins"
+          },
           "lease_ttl": {
             "type": "integer",
             "description": "Acquire a lease on the new Machine that lasts this many seconds. The response\u0027s \u0060nonce\u0060\nfield holds the lease nonce."
@@ -8830,6 +8833,9 @@
             "type": "string",
             "description": "Optional optimistic-concurrency guard: the Machine\u0027s \u0060version\u0060, as returned by create,\nget or a previous update. When set and it is no longer the Machine\u0027s current version,\nthe update is rejected with 409 Conflict and nothing changes. Omit it to update\nunconditionally."
           },
+          "image_pins": {
+            "$ref": "#/components/schemas/UpdateMachineRequestImagePins"
+          },
           "lease_ttl": {
             "type": "integer",
             "description": "Ignored. Use the lease endpoints to lease an existing Machine."
@@ -9041,7 +9047,7 @@
           },
           "state": {
             "type": "string",
-            "description": "The state the Machine reached, one of the requested states."
+            "description": "The state the Machine reached. If you specify a version and wait only for\n\u0060stopped\u0060, the response can also report \u0060replaced\u0060."
           },
           "version": {
             "type": "string",
@@ -10748,6 +10754,13 @@
         },
         "description": "An object defining the Machine configuration"
       },
+      "CreateMachineRequestImagePins": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Map exact image names in config to manifest digests for this request.\nWithout containers or volumes, an empty value for config.image\nand any file aliases pins the digest returned in image_ref.\nThe original image names remain visible in FLY_IMAGE_REF."
+      },
       "CreateVolumeRequestCompute": {
         "type": "object",
         "properties": {
@@ -11615,6 +11628,13 @@
           }
         },
         "description": "The new Machine configuration. It replaces the current one entirely."
+      },
+      "UpdateMachineRequestImagePins": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Map exact image names in config to manifest digests for this request.\nWithout containers or volumes, an empty value for config.image\nand any file aliases pins the digest returned in image_ref."
       },
       "AssignIpRequestType": {
         "enum": [
@@ -15356,6 +15376,12 @@
           "type": "string",
           "description": "VolumeID is the encoded ID of the volume being accessed (e.g.\nvol_r1p6pln1k9m9j7zr)."
         }
+      }
+    },
+    "MainImagePins": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
       }
     },
     "MainStatusCode": {
